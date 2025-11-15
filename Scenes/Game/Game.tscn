@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://gjbiu60bdajm"]
+
+[ext_resource type="Texture2D" uid="uid://bp54f41nexc" path="res://Assets/GemBg.png" id="1_rdw05"]
+[ext_resource type="Script" uid="uid://bjfci2t37gett" path="res://Scripts/Game.gd" id="1_xbxml"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_xbxml")
+
+[node name="GemBg" type="Sprite2D" parent="."]
+position = Vector2(582.99994, 308.99997)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_rdw05")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
